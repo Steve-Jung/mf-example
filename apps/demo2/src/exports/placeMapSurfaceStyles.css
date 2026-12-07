@@ -1,0 +1,126 @@
+/* apps/demo2/src/routes/globals.css의 안전한 부분집합 — PlaceMapSurface(MF expose) 전용.
+   globals.css는 map의 bootstrap.tsx에서만 import되므로, PlaceMapSurface가
+   demo1에서 단독 소비될 때는 여기 담긴 Tailwind 유틸리티·커스텀 클래스(마커 아이콘, 시트,
+   지도 컨트롤 등)가 전혀 로드되지 않는다. globals.css를 통째로 가져오면 `html, body { ... }`
+   전역 셀렉터가 demo1 페이지 전체(폰트·user-select 등)에 영향을 주므로, 그 부분만 제외하고
+   나머지를 그대로 복제해 이 컴포넌트 트리(PlaceMapContent 이하)가 자체 소유한다.
+   globals.css가 바뀌면 이 파일도 함께 갱신해야 한다(자동 동기화 없음). */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.react-modal-sheet-content-scroller {
+  position: relative;
+}
+
+.react-modal-sheet-content-scroller::-webkit-scrollbar {
+  display: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.react-modal-sheet-header {
+  height: 30px !important;
+}
+
+.react-modal-sheet-drag-indicator {
+  width: 18px !important;
+  height: 4px !important;
+}
+
+.ellipsis-1 {
+  @apply overflow-hidden text-ellipsis whitespace-nowrap;
+}
+
+.recharts-wrapper,
+.recharts-wrapper * {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flex-col-center {
+  @apply flex flex-col items-center;
+}
+
+.error-fragment {
+  @apply flex-1 flex flex-col items-center w-full;
+}
+
+.error-fragment h3 {
+  @apply font-semibold text-[17px] text-[#666];
+}
+
+.error-fragment p {
+  @apply mt-[10px] font-medium text-[14px] text-[#aaa];
+}
+
+.marker-icon {
+  @apply relative flex w-[22px] h-[22px] items-center justify-center rounded-full;
+}
+
+.marker-icon.selected {
+  @apply w-[37px] h-[37px] z-[23];
+  box-shadow: 0 0 2.909px 0 rgba(0, 0, 0, 0.4);
+}
+
+.marker-icon > img,
+.marker-icon > svg {
+  @apply w-full h-full;
+}
+
+.item-marker--realtime::after {
+  content: '';
+  @apply absolute top-0 right-0 w-[6px] h-[6px] rounded-full bg-[#EE0005] ring-1 ring-white;
+}
+
+.map-type-tab {
+  @apply inline-flex items-center justify-center px-[16px] rounded-[4px] text-[14px] font-semibold bg-white text-[#1A1A1A];
+  height: 37px;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
+}
+
+.map-type-tab--active {
+  @apply bg-[#6433DF] text-white;
+}
+
+.screen-top-header {
+  @apply flex flex-col w-full absolute top-0 z-[1] pointer-events-none;
+}
+
+/* strip은 w-full이라 auto로 두면 탭 오른쪽 빈 영역이 지도 마커 클릭을 가로챈다 */
+.map-tabs-strip {
+  @apply w-full pt-[16px] pointer-events-none;
+}
+
+.map-tabs-strip .swiper-slide {
+  @apply pointer-events-auto;
+}
+
+.map-controll-container {
+  @apply absolute top-[73px] right-[16px] flex flex-col items-center gap-y-[6px] pointer-events-auto;
+}
+
+.map-control-btn {
+  @apply w-[40px] h-[40px] flex items-center justify-center bg-white rounded-[4px] border-0 outline-none cursor-pointer;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.04);
+}
+
+.delayed-appear {
+  animation: delayed-appear 200ms ease-out 300ms forwards;
+}
+
+@keyframes delayed-appear {
+  to {
+    opacity: 1;
+  }
+}

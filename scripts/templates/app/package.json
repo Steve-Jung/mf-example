@@ -1,0 +1,39 @@
+{
+  "name": "__PACKAGE_NAME__",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "modern dev",
+    "build": "modern build",
+    "serve": "modern serve"
+  },
+  "dependencies": {
+    "@mf-project/api-client": "workspace:*",
+    "@mf-project/auth": "workspace:*",
+    "@mf-project/bridge": "workspace:*",
+    "@mf-project/federation-config": "workspace:*",
+    "@mf-project/global-state": "workspace:*",
+    "@mf-project/naver-maps": "workspace:*",
+    "@mf-project/types": "workspace:*",
+    "@mf-project/ui": "workspace:*",
+    "@modern-js/runtime": "catalog:",
+    "@module-federation/modern-js-v3": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "axios": "catalog:",
+    "dayjs": "catalog:",
+    "lodash": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-toastify": "catalog:",
+    "swiper": "catalog:",
+    "zustand": "catalog:"
+  },
+  "devDependencies": {
+    "@modern-js/app-tools": "catalog:",
+    "@types/lodash": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "null-loader": "catalog:",
+    "typescript": "catalog:"
+  }
+}

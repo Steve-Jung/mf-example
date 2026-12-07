@@ -1,0 +1,46 @@
+{
+  "name": "@mf-project/shell",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "APP_ENV=local modern dev",
+    "build": "APP_ENV=${APP_ENV:-production} modern build",
+    "serve": "modern serve"
+  },
+  "dependencies": {
+    "@apollo/client": "^3.13.0",
+    "@mf-project/analytics": "workspace:*",
+    "@mf-project/api-client": "workspace:*",
+    "@mf-project/auth": "workspace:*",
+    "@mf-project/bridge": "workspace:*",
+    "@mf-project/federation-config": "workspace:*",
+    "@mf-project/global-state": "workspace:*",
+    "@mf-project/linking": "workspace:*",
+    "@mf-project/mocks": "workspace:*",
+    "@mf-project/service-registry": "workspace:*",
+    "@mf-project/types": "workspace:*",
+    "@mf-project/ui": "workspace:*",
+    "@modern-js/runtime": "catalog:",
+    "@modern-js/server-runtime": "catalog:",
+    "@module-federation/bridge-react": "catalog:",
+    "@module-federation/modern-js-v3": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "axios": "catalog:",
+    "dayjs": "catalog:",
+    "gsap": "catalog:",
+    "hono": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-toastify": "catalog:",
+    "swiper": "catalog:",
+    "zustand": "catalog:"
+  },
+  "devDependencies": {
+    "@modern-js/app-tools": "catalog:",
+    "@types/navermaps": "^3.7.5",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "null-loader": "catalog:",
+    "typescript": "catalog:"
+  }
+}

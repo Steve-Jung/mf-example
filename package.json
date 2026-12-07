@@ -1,0 +1,58 @@
+{
+  "name": "mf-project",
+  "private": true,
+  "scripts": {
+    "dev": "lsof -ti:3000,3001,3002 2>/dev/null | xargs kill -9 2>/dev/null; turbo dev",
+    "build": "turbo build",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "dev:shell": "lsof -ti:3000 2>/dev/null | xargs kill -9 2>/dev/null; turbo dev --filter=@mf-project/shell",
+    "dev:demo2": "lsof -ti:3001 2>/dev/null | xargs kill -9 2>/dev/null; turbo dev --filter=@mf-project/demo2",
+    "dev:demo1": "lsof -ti:3002 2>/dev/null | xargs kill -9 2>/dev/null; turbo dev --filter=@mf-project/demo1",
+    "build:shell": "turbo build --filter=@mf-project/shell",
+    "build:demo2": "turbo build --filter=@mf-project/demo2",
+    "build:demo1": "turbo build --filter=@mf-project/demo1",
+    "add-service": "node scripts/add-service.mjs",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@tailwindcss/aspect-ratio": "^0.4.2",
+    "@tailwindcss/forms": "^0.5.11",
+    "@tailwindcss/typography": "^0.5.19",
+    "@typescript-eslint/eslint-plugin": "8.63.0",
+    "@typescript-eslint/parser": "8.63.0",
+    "autoprefixer": "^10.4.27",
+    "eslint": "9.39.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "husky": "9.1.7",
+    "lint-staged": "16.4.0",
+    "postcss": "^8.5.8",
+    "prettier": "3.9.5",
+    "tailwind-scrollbar-hide": "^4.0.0",
+    "tailwindcss": "3",
+    "turbo": "^2"
+  },
+  "pnpm": {
+    "overrides": {
+      "react-router-dom": "^7"
+    },
+    "patchedDependencies": {
+      "@modern-js/runtime": "patches/@modern-js__runtime.patch",
+      "@modern-js/utils@3.5.0": "patches/@modern-js__utils@3.5.0.patch"
+    }
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,md}": [
+      "prettier --write"
+    ]
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

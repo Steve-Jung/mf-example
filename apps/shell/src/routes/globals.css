@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  /* svh: 브라우저 툴바 표시/숨김에 프레임이 재계산되지 않도록 최소 뷰포트에 고정 */
+  height: 100svh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: #ffffff;
+  /* 흰 배경(#fff)이 회색으로 눌리지 않으려면 HDR 콘텐츠를 SDR로 톤매핑해야 한다 */
+  dynamic-range-limit: standard;
+  font-family: var(--font-pretendard), 'Noto Sans KR', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 씬 진입 애니의 시작 상태. SSR 첫 페인트를 GSAP 시작점과 일치시켜 하이드레이션 '틱' 제거.
+   값은 packages/ui/src/transition/tokens.ts (SCALE_IN 1.04, BLUR 8px)와 일치 유지.
+   GSAP의 gsap.set(el, { scale, opacity, filter })이 마운트 시 즉시 인라인으로 오버라이드함. */
+.scene-enter-from {
+  opacity: 0;
+  transform: scale(1.04);
+  filter: blur(8px);
+}
+
+/* SceneLoading 지연 표시 — 로딩이 300ms 이내에 끝나면 스피너가 아예 화면에 노출되지 않도록
+   opacity-0으로 시작해 300ms 딜레이 후에만 서서히 나타나게 한다(깜빡임 방지). */
+@keyframes delayed-appear {
+  to {
+    opacity: 1;
+  }
+}
+.delayed-appear {
+  animation: delayed-appear 200ms ease-out 300ms forwards;
+}
+
+/* 터치 기기의 네이티브 오버레이 인디케이터는 스크롤 콘텐츠와 같은 계층에 그려져 합성
+   레이어(Swiper·이미지 등)에 가려진다 — OverlayScrollbar가 대신 그리려면 꺼야 한다. */
+@media (pointer: coarse) {
+  .overlay-scrollbar-host {
+    scrollbar-width: none;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 0.375rem;
+    border-radius: 0.5rem;
+    border-width: 1px;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    width: 100%;
+  }
+  .btn-sm {
+    padding: 13px 1rem;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .btn-lg {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .btn-fill-primary {
+    border-color: rgb(0 65 255);
+    background-color: rgb(0 65 255);
+    color: #fff;
+  }
+  .btn-fill-primary:disabled {
+    border-color: #eee;
+    background-color: #eee;
+    color: #666;
+  }
+  .btn-fill-gray {
+    border-color: #191919;
+    background-color: #191919;
+    color: #fff;
+  }
+  .btn-fill-gray:disabled {
+    background-color: #eee;
+    border-color: #eee;
+    color: #979797;
+  }
+  .btn-outline-gray {
+    border-color: #eee;
+    background-color: #fff;
+    color: #363636;
+  }
+  .btn-outline-gray:disabled {
+    border-color: #ccc;
+    background-color: #eee;
+    color: #979797;
+  }
+  .btn-ghost-gray {
+    border-color: #eee;
+    background-color: #eee;
+    color: #363636;
+  }
+  .btn-ghost-gray:disabled {
+    border-color: #eee;
+    background-color: #eee;
+    color: #979797;
+  }
+}

@@ -1,0 +1,91 @@
+/* ────────────────────────────────────────────────────────────────────────────
+ * AfToastContainer — 컨테이너 위치 + 개별 토스트 리셋
+ *
+ * 복합 선택자(.af-toast-container.Toastify__toast-container)로 specificity 를 높여
+ * toastify 기본 width:320px / left:1em 등을 !important 없이도 안정적으로 override.
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+/* ── 컨테이너 위치 ── */
+/*
+ * 프레임(max-width: 1024px) 경계 안에서 12px margin 유지.
+ *
+ * max(12px, calc((100vw - 1024px) / 2 + 12px)) 해석:
+ *  - 모바일(뷰포트 < 1024px) → (음수)/2 + 12 < 12 → max 로 12px 확보
+ *  - PC(뷰포트 1440px)       → (416)/2 + 12 = 220px = 프레임 왼쪽 208px + 12px 안쪽 margin
+ *
+ * 태블릿(768px+) 은 24px margin 으로 동일 공식 적용.
+ */
+.af-toast-container.Toastify__toast-container,
+.af-toast-container.Toastify__toast-container--top-left {
+  position: fixed !important;
+  top: calc(env(safe-area-inset-top) + 6px) !important;
+  left: max(12px, calc((100vw - 1024px) / 2 + 12px)) !important;
+  right: max(12px, calc((100vw - 1024px) / 2 + 12px)) !important;
+  width: auto !important;
+  max-width: none !important;
+  transform: none !important;
+  padding: 0 !important;
+  z-index: 10000 !important;
+}
+
+/* 태블릿·PC (768px 이상): 24px 내부 margin */
+@media (min-width: 768px) {
+  .af-toast-container.Toastify__toast-container,
+  .af-toast-container.Toastify__toast-container--top-left {
+    left: max(24px, calc((100vw - 1024px) / 2 + 24px)) !important;
+    right: max(24px, calc((100vw - 1024px) / 2 + 24px)) !important;
+  }
+}
+
+/* ── 개별 토스트: toastify 기본 배경·그림자·패딩·고정 너비 제거 ── */
+.af-toast.Toastify__toast {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  min-height: unset !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  cursor: default !important;
+  margin-bottom: 6px !important;
+  width: 100% !important; /* 컨테이너 너비 꽉 채움 */
+}
+
+/* 토스트 바디 래퍼: 패딩·마진 제거, 블록으로 펼침 */
+.af-toast .Toastify__toast-body {
+  padding: 0 !important;
+  margin: 0 !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+/* ────────────────────────────────────────────────────────────────────────────
+ * 진입 애니메이션: 위→아래 슬라이드 + 투명→진하게
+ * ──────────────────────────────────────────────────────────────────────────── */
+@keyframes af-toast-enter-anim {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 퇴장 애니메이션: 제자리에서 천천히 페이드아웃 */
+@keyframes af-toast-exit-anim {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.af-toast-enter {
+  animation: af-toast-enter-anim 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.af-toast-exit {
+  animation: af-toast-exit-anim 0.4s ease-out both;
+}

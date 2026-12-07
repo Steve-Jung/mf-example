@@ -1,0 +1,10 @@
+/*
+ * 공통 웹폰트 진입점 — 모든 앱(shell/item/map)이 이 파일 하나만 import 한다.
+ * Pretendard 한국어 서브셋(static)을 사용해 초기 로딩 비용을 최소화한다.
+ * --font-pretendard CSS 변수로 각 앱 globals.css의 font-family 참조를 통일한다.
+ */
+@import './static/pretendard-subset.css';
+
+:root {
+  --font-pretendard: 'Pretendard';
+}

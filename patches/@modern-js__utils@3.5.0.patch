@@ -1,0 +1,35 @@
+diff --git a/dist/cjs/universal/constants.js b/dist/cjs/universal/constants.js
+index 3f1ab623d532334940ee6494b6a2292c3cf58135..9d49bdcc0eb48e5a27f03b3b18542d8d42098dda 100644
+--- a/dist/cjs/universal/constants.js
++++ b/dist/cjs/universal/constants.js
+@@ -39,7 +39,7 @@ const SERVER_BUNDLE_DIRECTORY = 'bundles';
+ const SERVER_RENDER_FUNCTION_NAME = 'serverRender';
+ const SERVER_PLUGIN_BFF = '@modern-js/plugin-bff';
+ const SERVER_PLUGIN_POLYFILL = '@modern-js/plugin-polyfill';
+-const SSR_HYDRATION_ID_PREFIX = 'modern-js-';
++const SSR_HYDRATION_ID_PREFIX = 'x-';
+ __webpack_require__.d(__webpack_exports__, {}, {
+     DEFAULT_ENTRY_NAME: DEFAULT_ENTRY_NAME,
+     HTML_CHUNKSMAP_SEPARATOR: HTML_CHUNKSMAP_SEPARATOR,
+diff --git a/dist/esm/universal/constants.mjs b/dist/esm/universal/constants.mjs
+index fcfa35fbc04fb7bfb858d6098b68b34ab8ea1b00..991eb425b94c6cee9ce953f1a2f85f663e6a59f6 100644
+--- a/dist/esm/universal/constants.mjs
++++ b/dist/esm/universal/constants.mjs
+@@ -10,5 +10,5 @@ const SERVER_BUNDLE_DIRECTORY = 'bundles';
+ const SERVER_RENDER_FUNCTION_NAME = 'serverRender';
+ const SERVER_PLUGIN_BFF = '@modern-js/plugin-bff';
+ const SERVER_PLUGIN_POLYFILL = '@modern-js/plugin-polyfill';
+-const SSR_HYDRATION_ID_PREFIX = 'modern-js-';
++const SSR_HYDRATION_ID_PREFIX = 'x-';
+ export { DEFAULT_ENTRY_NAME, HTML_CHUNKSMAP_SEPARATOR, LOADER_REPORTER_NAME, MAIN_ENTRY_NAME, NESTED_ROUTE_SPEC_FILE, ROUTE_MANIFEST, ROUTE_MODULES, ROUTE_SPEC_FILE, SERVER_BUNDLE_DIRECTORY, SERVER_PLUGIN_BFF, SERVER_PLUGIN_POLYFILL, SERVER_RENDER_FUNCTION_NAME, SSR_HYDRATION_ID_PREFIX };
+diff --git a/dist/esm-node/universal/constants.mjs b/dist/esm-node/universal/constants.mjs
+index 4d77ae6b694d096fe21f8ecec5e8d641008e3c9f..00ac65dcfec38655d9772db8ff68ed876eb3a4ea 100644
+--- a/dist/esm-node/universal/constants.mjs
++++ b/dist/esm-node/universal/constants.mjs
+@@ -11,5 +11,5 @@ const SERVER_BUNDLE_DIRECTORY = 'bundles';
+ const SERVER_RENDER_FUNCTION_NAME = 'serverRender';
+ const SERVER_PLUGIN_BFF = '@modern-js/plugin-bff';
+ const SERVER_PLUGIN_POLYFILL = '@modern-js/plugin-polyfill';
+-const SSR_HYDRATION_ID_PREFIX = 'modern-js-';
++const SSR_HYDRATION_ID_PREFIX = 'x-';
+ export { DEFAULT_ENTRY_NAME, HTML_CHUNKSMAP_SEPARATOR, LOADER_REPORTER_NAME, MAIN_ENTRY_NAME, NESTED_ROUTE_SPEC_FILE, ROUTE_MANIFEST, ROUTE_MODULES, ROUTE_SPEC_FILE, SERVER_BUNDLE_DIRECTORY, SERVER_PLUGIN_BFF, SERVER_PLUGIN_POLYFILL, SERVER_RENDER_FUNCTION_NAME, SSR_HYDRATION_ID_PREFIX };

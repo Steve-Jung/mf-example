@@ -1,0 +1,396 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* html·body·#root는 host(shell)만 소유한다 — 리모트 CSS는 MF 로드 시 shell 문서에 주입된다 */
+
+html,
+body {
+  font-size: 16px;
+  font-family: var(--font-pretendard), 'Noto Sans KR', sans-serif;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  line-height: 1.2;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.react-modal-sheet-content-scroller {
+  position: relative;
+}
+
+.react-modal-sheet-content-scroller::-webkit-scrollbar {
+  display: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.react-modal-sheet-header {
+  height: 30px !important;
+}
+
+/* 바 2개가 2px씩 겹쳐 배치(라이브러리 기본 translateX(±2px))되므로 18px×2 - 4px(겹침) = 32px 합계. */
+.react-modal-sheet-drag-indicator {
+  width: 18px !important;
+  height: 4px !important;
+  background-color: #d9d9d9 !important;
+}
+
+.ellipsis-1 {
+  @apply overflow-hidden text-ellipsis whitespace-nowrap;
+}
+
+.recharts-wrapper,
+.recharts-wrapper * {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flex-col-center {
+  @apply flex flex-col items-center;
+}
+
+/* Error / Empty */
+.error-fragment {
+  @apply flex-1 flex flex-col items-center w-full;
+}
+
+.error-fragment h3 {
+  @apply font-semibold text-[17px] text-[#666];
+}
+
+.error-fragment p {
+  @apply mt-[10px] font-medium text-[14px] text-[#aaa];
+}
+
+/* Marker Icons */
+.marker-icon {
+  @apply relative flex w-[22px] h-[22px] items-center justify-center rounded-full;
+}
+
+.marker-icon.selected {
+  @apply w-[37px] h-[37px] z-[23];
+  box-shadow: 0 0 2.909px 0 rgba(0, 0, 0, 0.4);
+}
+
+.marker-icon > img,
+.marker-icon > svg {
+  @apply w-full h-full;
+}
+
+.item-marker--type1 {
+  /* 선박 마커 — 주황 테두리로 좌대와 구분 */
+}
+
+.item-marker--type2 {
+  /* 좌대 마커 — 파란 기본 스타일 */
+}
+
+.item-marker--realtime::after {
+  content: '';
+  @apply absolute top-0 right-0 w-[6px] h-[6px] rounded-full bg-[#EE0005] ring-1 ring-white;
+}
+
+/* Map Type Tabs */
+.map-type-tab {
+  @apply inline-flex items-center justify-center px-[16px] rounded-[4px] text-[14px] font-semibold bg-white text-[#1A1A1A];
+  height: 37px;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
+}
+
+.map-type-tab--active {
+  @apply bg-[#6433DF] text-white;
+}
+
+/* Screen Top Header */
+.screen-top-header {
+  @apply flex flex-col w-full absolute top-0 z-[1] pointer-events-none;
+}
+
+/* 탭 스트립 — strip은 w-full이라 auto로 두면 탭 오른쪽 빈 영역이 그 아래 지도 마커의
+   클릭을 통째로 가로챈다. pointer-events는 상속되므로 실제 탭(슬라이드)에서만 되돌린다. */
+.map-tabs-strip {
+  @apply w-full pt-[16px] pointer-events-none;
+}
+
+.map-tabs-strip .swiper-slide {
+  @apply pointer-events-auto;
+}
+
+/* 컨트롤 버튼 묶음: 탭 strip(53px) 아래, 우측 16px 절대 위치 */
+.map-controll-container {
+  @apply absolute top-[73px] right-[16px] flex flex-col items-center gap-y-[6px] pointer-events-auto;
+}
+
+/* 개별 컨트롤 버튼 */
+.map-control-btn {
+  @apply w-[40px] h-[40px] flex items-center justify-center bg-white rounded-[4px] border-0 outline-none cursor-pointer;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.04);
+}
+
+.screen-top-header .app-download-banner {
+  @apply w-full mb-[16px] py-[12px] px-[23px] bg-[#FFF] pointer-events-auto;
+}
+
+.screen-top-header .app-download-banner-container {
+  @apply flex items-center justify-between max-w-[393px] mx-auto pointer-events-auto;
+}
+
+/* Modal — 딤(bg-black/60)은 #modal-root가 아니라 .modal-wrapper에 둔다. 여러 모달이
+   동시에 열릴 수 있어(useModalStore) 래퍼별 딤이 겹쳐 진해지는 것과 배경 클릭 시
+   맨 위 모달부터 하나씩 닫히는 것이 의도된 동작이라 래퍼당 1겹씩 유지해야 한다. */
+#modal-root {
+  @apply hidden fixed inset-0 justify-center items-center z-[999];
+}
+
+#modal-root.open {
+  @apply flex;
+}
+
+.modal-backdrop {
+  @apply bg-black/60 fixed inset-0 flex justify-center items-center z-10;
+}
+
+.modal-wrapper {
+  @apply flex w-full h-full items-center justify-center absolute inset-0 max-w-frame-tablet mx-auto bg-black/60;
+}
+
+.modal-container {
+  @apply overflow-hidden flex flex-col relative bg-white w-[393px] h-[650px] rounded-md;
+}
+
+.modal-header {
+  @apply flex justify-between items-center py-[11px] pl-[13px] pr-[23px] bg-white sticky top-0 z-10;
+}
+
+@media all and (max-width: 768px) {
+  .modal-container {
+    @apply w-full h-full rounded-none;
+  }
+}
+
+/* Catch Log */
+.modal-ref-fragment {
+  @apply overflow-hidden w-full max-w-[393px] absolute inset-y-0 flex bg-white shadow-xl;
+}
+
+@media all and (max-width: 768px) {
+  .modal-ref-fragment {
+    @apply max-w-full;
+  }
+}
+
+.post-item {
+  @apply flex items-center justify-between cursor-pointer;
+}
+
+.post-desc {
+  @apply flex items-center w-full gap-x-[15px];
+}
+
+.post-desc .card-text {
+  @apply text-[#767676] text-[13px];
+}
+
+.post-item-image {
+  @apply overflow-hidden relative w-[60px] h-[60px] rounded-[8px];
+}
+
+/* Catch Log Cluster Modal */
+.post-cluster-modal {
+  @apply absolute bottom-0 left-0 right-0 bg-white rounded-t-[16px] shadow-xl z-[100] max-w-[393px] mx-auto max-h-[50vh] overflow-y-auto;
+}
+
+/* Bookmark */
+.bookmark-folder-sheet {
+  @apply absolute bottom-0 left-0 right-0 bg-white rounded-t-[16px] shadow-xl z-[100] max-w-[393px] mx-auto max-h-[60vh] overflow-y-auto;
+}
+
+/* Record Modal */
+.record-modal {
+  @apply w-full h-full flex flex-col bg-[#fff] shadow-xl overflow-y-scroll;
+}
+
+.record-modal .error-fragment {
+  @apply justify-center;
+}
+
+@media all and (max-width: 768px) {
+  .record-modal .error-fragment {
+    @apply justify-end;
+  }
+}
+
+/* record-modal 스코프 없이 독립 — 이 클래스는 !inSheet(독립 라우트)일 때만 붙는데,
+   실사용 100%는 inSheet(SheetFragment 안)라서 스코프를 걸어두면 이 스타일들이 영영
+   적용되지 않는다(조과 정보 필드 색상/크기/간격이 다 어긋나 보였던 원인). */
+.record-content-gap {
+  @apply mt-[36px];
+}
+
+.log-hashtag {
+  @apply w-auto h-auto px-[12px] py-[9px] mr-[5px] mt-[5px] bg-[#f8f8f8] font-medium text-[#767676] text-[13px] border border-[#eee] rounded-[100px];
+}
+
+.record-content-desc-title,
+.record-content-desc-info {
+  @apply text-[15px];
+}
+
+.record-content-desc-title {
+  @apply text-[#767676] w-[83px];
+}
+
+.record-content-desc-info {
+  @apply text-[#363636] font-medium;
+}
+
+/* LIVE Video Sheet — 포인트/조황과 동일한 드래그 업다운 바텀시트(SheetFragment) 안에 렌더 */
+.live-video-modal__video-wrap {
+  @apply relative w-full bg-black flex-shrink-0;
+  height: 200px;
+}
+
+/* 영상이 없거나 재생 전에도 화면이 비지 않으려면 우선 이미지가 배경으로 깔려야 한다.
+   object-cover: 배경 역할이라 레터박스 검정 띠가 생기면 "영상 없음"처럼 보인다. */
+.live-video-modal__poster {
+  @apply absolute inset-0 w-full h-full object-cover;
+}
+
+/* object-contain: 세로로 긴 영상이 object-cover로 좌우가 잘리는 문제 방지 — 크롭 대신 레터박스(검정 배경과
+   자연스럽게 어우러짐). 가로로 긴 영상은 상하 여백만 생기고 좌우는 항상 꽉 찬다.
+   relative: poster(absolute)보다 뒤에 그려지지 않으려면 이 요소도 positioned여야 한다.
+   bg-black: 전체화면이 되면 최상위 레이어로 빠져나가 부모의 검은 배경이 따라오지 않는다. */
+.live-video-modal__video {
+  @apply relative w-full h-full object-contain bg-black;
+}
+
+/* 전체화면 요소 뒤 레이어도 검정이어야 전환 순간 바탕이 비치지 않는다 */
+.live-video-modal__video::backdrop {
+  background-color: #000;
+}
+
+/* 재생 전에는 아래 poster가 그대로 비쳐야 한다 */
+.live-video-modal__video--hidden {
+  @apply opacity-0;
+}
+
+/* 재생이 시작되면 영상의 레터박스 여백은 검정이어야 한다 — poster가 비치면 안 된다 */
+.live-video-modal__poster--hidden {
+  @apply opacity-0;
+}
+
+/* 정지 이미지 LIVE는 이 이미지가 콘텐츠 자체라 잘리지 않고 전체가 보여야 한다 */
+.live-video-modal__poster--full {
+  @apply object-contain;
+}
+
+.live-video-modal__overlay {
+  @apply absolute inset-0 flex flex-col items-center justify-center bg-black/45;
+}
+
+.live-video-modal__spinner {
+  @apply w-10 h-10 rounded-full border-4 border-white/20 border-t-white animate-spin;
+}
+
+.live-video-modal__overlay--error {
+  @apply gap-y-3;
+}
+
+.live-video-modal__error-text {
+  @apply text-white/80 text-[13px];
+}
+
+.live-video-modal__retry-btn {
+  @apply px-4 py-1.5 rounded-full bg-white/20 text-white text-[13px] hover:bg-white/30 transition-colors;
+}
+
+.live-video-modal__external-link {
+  @apply absolute bottom-2 right-2 px-3 py-1.5 rounded-full bg-black/70 text-white text-[12px] hover:bg-black/90 transition-colors;
+}
+
+.live-video-modal__cta-row {
+  @apply flex items-center gap-x-2;
+}
+
+.live-video-modal__external-cta {
+  @apply px-4 py-1.5 rounded-full bg-white/20 text-white text-[13px] hover:bg-white/30 transition-colors;
+}
+
+/* LIVE 댓글 섹션 — 영상 헤더+영상 아래 남은 화면을 모두 채움 */
+.live-video-modal__body {
+  @apply flex-1 min-h-0 flex flex-col overflow-hidden bg-white;
+}
+
+/* Naver Legal Modal */
+.naver-legal-modal {
+  position: absolute;
+  top: 45px; /* APP_HEADER_HEIGHT */
+  left: 0;
+  right: 0;
+  bottom: calc(
+    74px + env(safe-area-inset-bottom)
+  ); /* APP_NAV_HEIGHT + safe area */
+  @apply flex flex-col bg-white overflow-hidden;
+}
+
+.naver-legal-modal__header {
+  @apply flex items-center justify-between px-4 py-3 border-b border-gray-200;
+}
+
+.naver-legal-modal__title {
+  @apply text-[14px] font-medium text-gray-800;
+}
+
+.naver-legal-modal__close {
+  @apply flex-shrink-0 text-gray-500 text-[18px] leading-none w-7 h-7 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors;
+}
+
+.naver-legal-modal__body {
+  @apply flex-1 overflow-hidden;
+}
+
+.naver-legal-modal__iframe {
+  @apply w-full h-full border-0;
+}
+
+/* Weather Accordion */
+.weather-toggle-container {
+  @apply duration-500 ease-in-out overflow-hidden;
+}
+
+.weather-toggle-container .weather-text {
+  @apply text-[#767676] text-[12.5px] font-medium text-center;
+}
+
+/* 지도 스켈레톤 오버레이 지연 표시: 300ms 내에 ready가 되면 opacity 0 그대로 유지되어
+   페인트가 발생하지 않는다 (짧은 순간 스켈레톤이 번쩍이는 깜빡임 제거). */
+@keyframes delayed-appear {
+  to {
+    opacity: 1;
+  }
+}
+
+.delayed-appear {
+  animation: delayed-appear 200ms ease-out 300ms forwards;
+}
+
+/* Catch Snipe — 경계 안내 pill: 기본 필 너비 301px, 뷰포트가 그보다 좁아지면 폰트 축소 */
+.catch-snipe-status-text {
+  @apply text-[16px] leading-[19px] tracking-[-0.02em];
+}
+
+@media all and (max-width: 325px) {
+  .catch-snipe-status-text {
+    @apply text-[14px];
+  }
+}

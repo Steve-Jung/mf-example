@@ -1,0 +1,373 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --max-width: 1024px;
+  --mo-header-height: 59px;
+  --mo-main-header-height: 78px;
+  --mo-main-header-sdown-height: 62px;
+  --mo-bottom-nav-height: 74px;
+  --mo-fixed-btn-height: 62px;
+  --mo-fixed-btn-padding-height: 73px;
+  --mo-fixed-btn-padding-single-height: 101px;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@layer base {
+  html {
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.2 !important;
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background: none;
+    font: inherit;
+    vertical-align: baseline;
+  }
+  /* body 높이는 host(shell)만 소유한다 — 리모트 CSS는 MF 로드 시 shell 문서에 주입된다 */
+  body {
+    text-rendering: optimizeSpeed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.2 !important;
+  }
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+    -webkit-touch-callout: none;
+  }
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    outline: none;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  ul,
+  ol {
+    list-style: none;
+  }
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+}
+
+body {
+  background: #ffffff;
+  color: #171717;
+  font-family: var(--font-pretendard), 'Noto Sans KR', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#modal-root {
+  display: none;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 500;
+  &.modal_open {
+    display: block;
+  }
+}
+
+.modal-wrapper {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: 0 28px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+@layer components {
+  .btn-fill-primary {
+    border: 1px solid #0041ff;
+    background-color: #0041ff;
+    color: #ffffff;
+  }
+  .btn-fill-primary:disabled {
+    border-color: #eeeeee;
+    background-color: #eeeeee;
+    color: #666666;
+  }
+
+  .btn-outline-gray {
+    border: 1px solid #eeeeee;
+    background-color: #ffffff;
+    color: #363636;
+  }
+  .btn-outline-gray:disabled {
+    border-color: #cccccc;
+    background-color: #eeeeee;
+    color: #979797;
+  }
+
+  .btn-ghost-gray-light {
+    border: 1px solid #f8f8f8;
+    background-color: #f8f8f8;
+    color: #191919;
+  }
+  .btn-ghost-gray-light:disabled {
+    color: #979797;
+  }
+
+  input.form-control-outline,
+  select.form-control-outline,
+  textarea.form-control-outline {
+    border: 1px solid #cccccc;
+    background-color: #ffffff;
+    color: #000000;
+  }
+  input.form-control-outline::placeholder,
+  select.form-control-outline::placeholder,
+  textarea.form-control-outline::placeholder {
+    color: #979797;
+  }
+  input.form-control-outline:hover,
+  select.form-control-outline:hover,
+  textarea.form-control-outline:hover {
+    border-color: #aaaaaa;
+  }
+  input.form-control-outline:invalid,
+  select.form-control-outline:invalid,
+  textarea.form-control-outline:invalid {
+    border-color: #ee0005;
+  }
+  input.form-control-outline:disabled,
+  select.form-control-outline:disabled,
+  textarea.form-control-outline:disabled {
+    border-color: #cccccc;
+    background-color: #eeeeee;
+    color: #aaaaaa;
+  }
+
+  input.form-control-ghost,
+  select.form-control-ghost,
+  textarea.form-control-ghost {
+    border: 1px solid #f8f8f8;
+    background-color: #f8f8f8;
+    color: #191919;
+  }
+  input.form-control-ghost::placeholder,
+  select.form-control-ghost::placeholder,
+  textarea.form-control-ghost::placeholder {
+    color: #aaaaaa;
+  }
+  input.form-control-ghost:disabled,
+  select.form-control-ghost:disabled,
+  textarea.form-control-ghost:disabled {
+    background-color: #eeeeee;
+    color: #aaaaaa;
+  }
+
+  .toggle-label {
+    position: relative;
+  }
+  .toggle-label::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    display: block;
+    width: 27px;
+    height: 27px;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    background-position: 50%;
+    background-repeat: no-repeat;
+    transition: transform 0.15s cubic-bezier(0, 0, 0.2, 1);
+    transform: translateX(0);
+  }
+  .toggle-checkbox:checked + .toggle-label::before {
+    transform: translateX(20px);
+  }
+  .toggle .toggle-label {
+    background-color: #eeeeee;
+  }
+  .toggle .toggle-checkbox:checked + .toggle-label {
+    background-color: #000000;
+  }
+
+  .tab-btn {
+    flex: 1 1 0%;
+    border-bottom: 1px solid #eeeeee;
+    background-color: #ffffff;
+    padding: 1rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: #979797;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  @media (min-width: 1024px) {
+    .tab-btn {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+  }
+  .tab-btn.active {
+    border-color: #000000;
+    font-weight: 600;
+    color: #000000;
+  }
+  .tab-btn.inline-header {
+    flex: none;
+    border: none;
+    padding: 0 0.5rem;
+    font-size: 19px;
+    font-weight: 700;
+    color: #cccccc;
+  }
+  .tab-btn.inline-header.active {
+    color: #191919;
+  }
+
+  .inner {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .inner2 {
+    padding-left: 23px;
+    padding-right: 23px;
+  }
+
+  /* 버튼 베이스 */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 0.375rem;
+    border-radius: 0.5rem;
+    border-width: 1px;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  /* 버튼 사이즈 */
+  .btn-xs {
+    border-radius: 0.25rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+  .btn-sm {
+    padding: 13px 1rem;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .btn-lg {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  /* 버튼 색상 변형 */
+  .btn-fill-gray {
+    border-color: #191919;
+    background-color: #191919;
+    color: #ffffff;
+  }
+  .btn-fill-gray:disabled {
+    background-color: #eeeeee;
+    color: #979797;
+  }
+
+  .btn-fill-indigo450 {
+    border-color: #4c5eff;
+    background-color: #4c5eff;
+    color: #ffffff;
+  }
+  .btn-fill-indigo450:disabled {
+    border-color: #eeeeee;
+    background-color: #eeeeee;
+    color: #979797;
+  }
+
+  .btn-outline-primary {
+    border-color: #0041ff;
+    background-color: #ffffff;
+    color: #0041ff;
+  }
+  .btn-outline-primary:disabled {
+    border-color: #eeeeee;
+    background-color: #eeeeee;
+    color: #979797;
+  }
+
+  .btn-ghost-gray {
+    color: #363636;
+  }
+  .btn-ghost-gray:disabled {
+    border-color: #eeeeee;
+    background-color: #eeeeee;
+  }
+
+  /* 폼 컨트롤 베이스 */
+  .form-control {
+    border-radius: 0.375rem;
+    padding: 10px 1rem;
+  }
+  .form-control-lg {
+    padding-top: 13px;
+    padding-bottom: 13px;
+  }
+
+  /* 모달 */
+  .modal {
+    z-index: -1;
+    opacity: 0;
+  }
+  .modal.on {
+    z-index: 999;
+    opacity: 1;
+  }
+}
+
+.bg-review-pop {
+  background-image: url('@img/bg_review_pop@3x.png');
+}
+.bg-signin {
+  background-image: url('@img/bg_signIn.jpg');
+}
+.bg-calendar-icon {
+  background-image: url('@img/ic_calendar.svg');
+}
+.bg-seal-exclamation {
+  background-image: url('@img/ic_seal_exclamation.svg');
+}

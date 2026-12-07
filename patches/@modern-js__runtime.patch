@@ -1,0 +1,75 @@
+diff --git a/dist/cjs/core/server/stream/createReadableStream.js b/dist/cjs/core/server/stream/createReadableStream.js
+index 1f88713ea8ddd10dd0e9a7d43c57d47b3307b60a..e8cb37010bd62b7b237dfad9412c08c4a5747944 100644
+--- a/dist/cjs/core/server/stream/createReadableStream.js
++++ b/dist/cjs/core/server/stream/createReadableStream.js
+@@ -67,11 +67,20 @@ const createReadableStreamFromElement = async (request, rootElement, options)=>{
+         if (extender.modifyRootElement) processedRootElement = extender.modifyRootElement(processedRootElement);
+     });
+     const chunkVec = [];
++    let onReadyFired = false;
+     return new Promise((resolve)=>{
+         const { pipe: reactStreamingPipe } = renderToPipeableStream(processedRootElement, {
+             nonce: config.nonce,
+             identifierPrefix: constants_namespaceObject.SSR_HYDRATION_ID_PREFIX,
+             [onReady] () {
++                // PATCH(mf-project): React fizz's completeAll() fires onAllReady EVERY time
++                // allPendingTasks hits 0. On warm requests a completed Suspense boundary
++                // soft-aborts its fallback tasks (abortTaskSoft), transiently zeroing the
++                // counter, so onAllReady fires twice and pipe() is called twice ->
++                // "React currently only supports piping to one writable stream" crash.
++                // Guard: run this handler once per render.
++                if (onReadyFired) return;
++                onReadyFired = true;
+                 let styledComponentsStyleTags = '';
+                 extenders.forEach((extender)=>{
+                     if (extender.getStyleTags) styledComponentsStyleTags += extender.getStyleTags();
+diff --git a/dist/esm/core/server/stream/createReadableStream.mjs b/dist/esm/core/server/stream/createReadableStream.mjs
+index fdae52a0e3674637fa6574c69e5b1cce6a8f9433..e42d29487d628bcbc5208249c1fb63732970ed5a 100644
+--- a/dist/esm/core/server/stream/createReadableStream.mjs
++++ b/dist/esm/core/server/stream/createReadableStream.mjs
+@@ -35,11 +35,20 @@ const createReadableStreamFromElement = async (request, rootElement, options)=>{
+         if (extender.modifyRootElement) processedRootElement = extender.modifyRootElement(processedRootElement);
+     });
+     const chunkVec = [];
++    let onReadyFired = false;
+     return new Promise((resolve)=>{
+         const { pipe: reactStreamingPipe } = renderToPipeableStream(processedRootElement, {
+             nonce: config.nonce,
+             identifierPrefix: SSR_HYDRATION_ID_PREFIX,
+             [onReady] () {
++                // PATCH(mf-project): React fizz's completeAll() fires onAllReady EVERY time
++                // allPendingTasks hits 0. On warm requests a completed Suspense boundary
++                // soft-aborts its fallback tasks (abortTaskSoft), transiently zeroing the
++                // counter, so onAllReady fires twice and pipe() is called twice ->
++                // "React currently only supports piping to one writable stream" crash.
++                // Guard: run this handler once per render.
++                if (onReadyFired) return;
++                onReadyFired = true;
+                 let styledComponentsStyleTags = '';
+                 extenders.forEach((extender)=>{
+                     if (extender.getStyleTags) styledComponentsStyleTags += extender.getStyleTags();
+diff --git a/dist/esm-node/core/server/stream/createReadableStream.mjs b/dist/esm-node/core/server/stream/createReadableStream.mjs
+index 2ad3b0881268ccc9c87bd44dd4acc6a784693da7..42ec575f3a1376721b149219f313c10fdef7cb02 100644
+--- a/dist/esm-node/core/server/stream/createReadableStream.mjs
++++ b/dist/esm-node/core/server/stream/createReadableStream.mjs
+@@ -36,11 +36,20 @@ const createReadableStreamFromElement = async (request, rootElement, options)=>{
+         if (extender.modifyRootElement) processedRootElement = extender.modifyRootElement(processedRootElement);
+     });
+     const chunkVec = [];
++    let onReadyFired = false;
+     return new Promise((resolve)=>{
+         const { pipe: reactStreamingPipe } = renderToPipeableStream(processedRootElement, {
+             nonce: config.nonce,
+             identifierPrefix: SSR_HYDRATION_ID_PREFIX,
+             [onReady] () {
++                // PATCH(mf-project): React fizz's completeAll() fires onAllReady EVERY time
++                // allPendingTasks hits 0. On warm requests a completed Suspense boundary
++                // soft-aborts its fallback tasks (abortTaskSoft), transiently zeroing the
++                // counter, so onAllReady fires twice and pipe() is called twice ->
++                // "React currently only supports piping to one writable stream" crash.
++                // Guard: run this handler once per render.
++                if (onReadyFired) return;
++                onReadyFired = true;
+                 let styledComponentsStyleTags = '';
+                 extenders.forEach((extender)=>{
+                     if (extender.getStyleTags) styledComponentsStyleTags += extender.getStyleTags();

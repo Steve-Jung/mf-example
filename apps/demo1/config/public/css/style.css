@@ -1,0 +1,407 @@
+@charset "UTF-8";
+:root {
+  --max-width: 1024px;
+  --mo-header-height: 59px;
+  --mo-main-header-height: 78px;
+  --mo-main-header-sdown-height: 62px;
+  --mo-bottom-nav-height: 74px;
+  --mo-fixed-btn-height: 62px;
+  --mo-fixed-btn-padding-height: 73px;
+  --mo-fixed-btn-padding-single-height: 101px;
+}
+
+@media (min-width: 768px) {
+  html {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    background-color: #f8f8f8;
+    background-color: var(--tw-color-gray-100);
+  }
+  body {
+    position: relative;
+  }
+  .wrap {
+    background-color: #fff;
+    box-shadow: 0px 0px 44px rgb(0 0 0 / 25%);
+  }
+  #mobile-top-navi,
+  #mobile-bottom-navi,
+  #content-fixed .fixed-b-btn,
+  #content-fixed .fixed-b-p-btn {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+}
+
+/* layout */
+#mobile-top-navi {
+  height: var(--mo-header-height);
+}
+#mobile-top-navi.main-header {
+  height: var(--mo-main-header-height);
+  transition: all 2s;
+}
+#mobile-top-navi.main-header.scroll-down {
+  height: var(--mo-main-header-sdown-height);
+}
+#mobile-top-navi > .relative {
+  min-height: calc(var(--mo-header-height) - 1px);
+}
+/* 레이아웃 최소높이 정의 */
+.wrap {
+  min-height: 100vh;
+}
+.wrap:has(#mobile-top-navi) {
+  padding-top: var(--mo-header-height);
+}
+.wrap:has(#mobile-top-navi.main-header) {
+  padding-top: var(--mo-main-header-height);
+}
+.wrap:has(#mobile-top-navi):has(.fixed-b-btn) {
+  padding-bottom: calc(var(--mo-fixed-btn-height));
+}
+.wrap:has(#mobile-top-navi):has(.fixed-b-p-btn) {
+  padding-bottom: calc(var(--mo-fixed-btn-padding-single-height));
+}
+.wrap:has(#mobile-bottom-navi) {
+  padding-bottom: var(--mo-bottom-nav-height);
+}
+.wrap:has(#mobile-bottom-navi):has(.fixed-b-btn) {
+  padding-bottom: calc(
+    var(--mo-bottom-nav-height) + var(--mo-fixed-btn-height)
+  );
+}
+.wrap:has(#mobile-bottom-navi):has(.fixed-b-p-btn) {
+  padding-bottom: calc(
+    var(--mo-bottom-nav-height) + var(--mo-fixed-btn-padding-height)
+  );
+}
+.wrap:has(#mobile-top-navi) #content-fixed {
+  min-height: calc(100vh - var(--mo-header-height));
+}
+.wrap:has(#mobile-top-navi):has(.fixed-b-btn) #content-fixed {
+  min-height: calc(
+    100vh - var(--mo-header-height) - var(--mo-fixed-btn-height)
+  );
+}
+.wrap:has(#mobile-top-navi):has(.fixed-b-p-btn) #content-fixed {
+  min-height: calc(
+    100vh - var(--mo-header-height) - var(--mo-fixed-btn-padding-single-height)
+  );
+}
+.wrap:has(#mobile-top-navi):has(#mobile-bottom-navi) #content-fixed {
+  min-height: calc(
+    100vh - var(--mo-header-height) - var(--mo-bottom-nav-height)
+  );
+}
+.wrap:has(#mobile-top-navi.main-header):has(#mobile-bottom-navi)
+  #content-fixed {
+  min-height: calc(
+    100vh - var(--mo-main-header-height) - var(--mo-bottom-nav-height)
+  );
+}
+.wrap:has(#mobile-top-navi):has(#mobile-bottom-navi):has(.fixed-b-btn)
+  #content-fixed {
+  min-height: calc(
+    100vh - var(--mo-header-height) - var(--mo-bottom-nav-height) -
+      var(--mo-fixed-btn-height)
+  );
+}
+.wrap:has(#mobile-top-navi):has(#mobile-bottom-navi):has(.fixed-b-p-btn)
+  #content-fixed {
+  min-height: calc(
+    100vh - var(--mo-header-height) - var(--mo-bottom-nav-height) -
+      var(--mo-fixed-btn-padding-height)
+  );
+}
+
+/* 모바일 하단 고정버튼 */
+#content-fixed .fixed-b-btn .btn {
+  border-radius: 0;
+}
+#content-fixed .fixed-b-p-btn.single {
+  padding-bottom: 40px;
+}
+
+/* 메인 이벤트 배너 스와이프 */
+.swiper.swiper-banner {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+.swiper.swiper-banner .swiper-slide {
+  width: 100%;
+}
+
+/* 상품 상세(선상) 스와이프 */
+.swiper.swiper-prods .swiper-slide {
+  width: 100%;
+}
+.swiper.swiper-prods .swiper-pagination-fraction {
+  font-size: 10px;
+  font-weight: 500;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 50em;
+  display: inline-block;
+  width: fit-content;
+  background-color: rgba(0, 0, 0, 0.6);
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+}
+.swiper-pagination-current {
+  margin-right: 1px;
+}
+.swiper-pagination-total {
+  margin-left: 1px;
+  opacity: 0.5;
+}
+
+/* 조황 스와이프 */
+.swiper.swiper-gall .swiper-slide {
+  width: 42%;
+  margin-right: 10px;
+}
+.swiper.swiper-gall.large .swiper-slide {
+  width: 72%;
+}
+.swiper.swiper-gall .swiper-slide:first-child {
+  margin-left: 18px;
+}
+.swiper.swiper-gall .swiper-slide:last-child {
+  margin-right: 18px;
+}
+
+/* 스크롤 영역 아이템 여백 */
+.horizontal-scroll .shrink-0:first-child {
+  margin-left: 23px;
+}
+.horizontal-scroll .shrink-0:last-child {
+  margin-right: 23px;
+}
+.horizontal-scroll .tab-btn.inline-header:first-child {
+  margin-left: 18px;
+}
+.horizontal-scroll .tab-btn.inline-header:last-child {
+  margin-right: 18px;
+}
+
+/* 포인트 컬러 텍스트 */
+.text-orange-550 {
+  color: #ff4c14;
+}
+.text-sky-650 {
+  color: #2481be;
+}
+
+/* 데이트피커 */
+.flatpickr-calendar {
+  padding: 22px !important;
+  background: #f8f8f8 !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 12px !important;
+}
+.flatpickr-calendar.open,
+.flatpickr-calendar.inline {
+  width: 100% !important;
+}
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+  top: 12px !important;
+  padding: 0 !important;
+  height: 24px !important;
+  color: #363636;
+  fill: none !important;
+}
+.flatpickr-months .flatpickr-prev-month svg,
+.flatpickr-months .flatpickr-next-month svg {
+  width: 24px !important;
+  height: 24px !important;
+}
+.flatpickr-months .flatpickr-prev-month.flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month.flatpickr-prev-month {
+  left: 55px !important;
+}
+.flatpickr-months .flatpickr-prev-month.flatpickr-next-month,
+.flatpickr-months .flatpickr-next-month.flatpickr-next-month {
+  right: 55px !important;
+}
+.flatpickr-months .flatpickr-prev-month.flatpickr-disabled,
+.flatpickr-months .flatpickr-next-month.flatpickr-disabled {
+  color: #cccccc !important;
+}
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg {
+  fill: none !important;
+}
+.flatpickr-current-month {
+  display: none !important;
+}
+/* 기본 월/연도 셀렉터 대신 텍스트 */
+.custom-month-label {
+  font-size: 16px !important;
+  font-weight: bold !important;
+  text-align: center !important;
+  width: 100% !important;
+  padding: 8px 0 !important;
+}
+.flatpickr-days {
+  width: 100% !important;
+}
+.dayContainer {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 100% !important;
+}
+.flatpickr-day {
+  max-width: unset !important;
+  max-width: 49px !important;
+  height: 49px !important;
+  /* line-height: 36px; */
+  border-radius: 12px !important;
+  font-weight: 500 !important;
+  /* border-top: 4.5px solid #f8f8f8;
+  border-bottom: 4.5px solid #f8f8f8;
+  border-left: 2.5px solid #f8f8f8;
+  border-right: 2.5px solid #f8f8f8; */
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: start !important;
+  gap: 0 !important;
+  gap: 4px !important;
+  line-height: 1 !important;
+  padding-top: 11px !important;
+}
+.flatpickr-day:after {
+  content: attr(data-content) !important;
+  display: block !important;
+  font-size: 10px !important;
+}
+.flatpickr-day.inRange,
+.flatpickr-day.prevMonthDay.inRange,
+.flatpickr-day.nextMonthDay.inRange,
+.flatpickr-day.today.inRange,
+.flatpickr-day.prevMonthDay.today.inRange,
+.flatpickr-day.nextMonthDay.today.inRange,
+.flatpickr-day:hover,
+.flatpickr-day.prevMonthDay:hover,
+.flatpickr-day.nextMonthDay:hover,
+.flatpickr-day:focus,
+.flatpickr-day.prevMonthDay:focus,
+.flatpickr-day.nextMonthDay:focus {
+  background: #fff !important;
+  border-color: transparent !important;
+}
+.flatpickr-day.today {
+  position: relative !important;
+  /* background-color: #fff; */
+  border-color: transparent !important;
+}
+.flatpickr-day.today:hover,
+.flatpickr-day.today:focus {
+  background-color: #fff !important;
+  border-color: transparent !important;
+  color: inherit !important;
+}
+/* 오늘도 data-content(공휴일 등)가 있으면 부제 표시 — 빈 content는 앱 WebView에서 대회/휴일 미노출 원인이 됨 */
+.flatpickr-day.today:after {
+  content: attr(data-content) !important;
+  display: block !important;
+  font-size: 10px !important;
+  color: #363636 !important;
+}
+.flatpickr-day.today.selected:after {
+  color: #fff !important;
+}
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected.inRange,
+.flatpickr-day.startRange.inRange,
+.flatpickr-day.endRange.inRange,
+.flatpickr-day.selected:focus,
+.flatpickr-day.startRange:focus,
+.flatpickr-day.endRange:focus,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange:hover,
+.flatpickr-day.endRange:hover,
+.flatpickr-day.selected.prevMonthDay,
+.flatpickr-day.startRange.prevMonthDay,
+.flatpickr-day.endRange.prevMonthDay,
+.flatpickr-day.selected.nextMonthDay,
+.flatpickr-day.startRange.nextMonthDay,
+.flatpickr-day.endRange.nextMonthDay {
+  background: #0041ff !important;
+  border-color: #f8f8f8 !important;
+  color: #fff !important;
+}
+.flatpickr-day.flatpickr-disabled,
+.flatpickr-day.flatpickr-disabled:hover,
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay,
+.flatpickr-day.notAllowed,
+.flatpickr-day.notAllowed.prevMonthDay,
+.flatpickr-day.notAllowed.nextMonthDay {
+  color: #cccccc !important;
+}
+.flatpickr-day.flatpickr-disabled,
+.flatpickr-day.flatpickr-disabled:hover {
+  color: #cccccc !important;
+}
+.flatpickr-day.flatpickr-disabled:after {
+  display: block !important;
+  font-size: 10px !important;
+  color: #cccccc !important;
+}
+.flatpickr-rContainer {
+  width: 100% !important;
+}
+
+/* 데이트피커 - 흰색 */
+.datepicker-calendar {
+  display: flex !important;
+  flex-direction: column-reverse !important;
+  gap: 2px !important;
+}
+.datepicker-calendar .flatpickr-calendar {
+  padding: 0 !important;
+  background-color: #fff !important;
+  border-radius: 0 !important;
+}
+.datepicker-calendar .flatpickr-months .flatpickr-prev-month,
+.datepicker-calendar .flatpickr-months .flatpickr-next-month {
+  top: -2px !important;
+}
+.datepicker-calendar .flatpickr-months .flatpickr-month {
+  height: auto !important;
+  margin-bottom: 20px !important;
+  color: #363636 !important;
+}
+.datepicker-calendar .custom-month-label {
+  padding: 0 !important;
+  font-size: 21px !important;
+}
+
+/* 카카오맵 관련(테스트) */
+.root_daum_roughmap .map_border {
+  display: none !important;
+}
+.root_daum_roughmap .wrap_controllers {
+  display: none;
+}
+.root_daum_roughmap .wrap_map {
+  min-height: 100%;
+}
+
+/* toastify */
+.toastify {
+  padding: 15px 20px;
+  max-width: 100% !important;
+  margin: 0 18px;
+  border-radius: 9px;
+  text-align: center;
+  font-weight: 500;
+}

@@ -1,0 +1,69 @@
+.wrap {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.w-10 {
+  width: 2.5rem;
+}
+.top-1 {
+  top: 1.5rem;
+}
+.pt-\[12px\] {
+  padding-top: 12px;
+}
+.pb-\[7px\] {
+  padding-bottom: 7px;
+}
+.pb-\[12px\] {
+  padding-bottom: 12px;
+}
+
+/* 토스트 스타일 */
+.Toastify__toast-container {
+  padding: 16px;
+}
+.Toastify__toast {
+  border-radius: 9px;
+  padding: 15px 20px;
+  justify-content: center;
+  max-width: 100% !important;
+  margin: 0 18px;
+}
+.Toastify__close-button {
+  display: none;
+}
+.swiper.swiper-gall .swiper-slide:first-child {
+  margin-left: 0 !important;
+}
+.swiper.swiper-gall .swiper-slide:last-child {
+  margin-right: 0 !important;
+}
+/*.swiper.swiper-gall .swiper-slide {*/
+/*    margin-right: 0 !important;*/
+/*}*/
+/*.swiper.swiper-gall.large .swiper-slide {*/
+/*    width: 70% !important;*/
+/*    !*width: 283px !important;*!*/
+/*}*/
+/*.swiper.swiper-gall .swiper-slide {*/
+/*    !*width: 166px !important;*!*/
+/*}*/
+
+.wrap:has(.modal.on .dimmer) {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  position: fixed !important;
+  width: 100% !important;
+}
+@media (min-width: 768px) {
+  .wrap:has(.modal.on .dimmer) {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+    position: fixed !important;
+    width: var(--max-width) !important;
+  }
+}

@@ -1,0 +1,53 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# ============================================================
+# 공통 라이브러리 버전 관리 (SSOT)
+# 모든 MF 서비스 간 버전 통일이 필요한 라이브러리
+# 버전 수정/추가/삭제는 여기서만 진행
+# ============================================================
+catalog:
+  # Core runtime
+  # Modern.js 3.5.0(@modern-js/utils)이 peer로 react ^19.2.7 요구
+  react: ^19.2.7
+  react-dom: ^19.2.7
+  # 7.15.1 고정: @module-federation/bridge-react(MF 2.6.0)가 7.15.1을 피어 해석하므로
+  # catalog가 다른 버전을 주면 react-router 복제본 2개 → useLocation Router 컨텍스트 에러
+  react-router: ^7.15.1
+  # Modern.js
+  # 3.5.0+: stream SSR Suspense 청크 분리 수정(3.4.0) 포함 — shell stream SSR의 전제 조건
+  '@modern-js/runtime': ^3.5.0
+  # server/modern.server.ts의 order:'pre' 미들웨어(defineServerConfig) 사용 — 응답 압축
+  # 구현용. @modern-js/app-tools와 동일 버전 고정.
+  '@modern-js/server-runtime': ^3.5.0
+  # Modern.js 서버가 Hono 기반이라 compress 미들웨어를 그대로 쓴다 — 트리에 이미 있는 버전.
+  # 4.12.25+: CORS 미들웨어가 credentials와 함께 임의 Origin을 반사하던 문제 수정본
+  hono: ^4.12.25
+  '@module-federation/bridge-react': ^2.6.0
+  '@module-federation/modern-js-v3': ^2.6.0
+  # State & Data
+  '@tanstack/react-query': ^5
+  # 1.18.0+: Node 어댑터가 인터셉터 이후 상속 프록시를 쓰던 문제 수정본
+  axios: ^1.18.0
+  # 데모·로컬 개발용 API 목업 (packages/mocks)
+  msw: ^2.15.0
+  zustand: ^5
+  # UI
+  react-toastify: ^11
+  # 12.1.2+: 프로토타입 오염 수정본 — 11.x에는 패치가 없어 메이저를 올려야 한다
+  swiper: ^12.1.2
+  gsap: ^3.12.0
+  lottie-react: ^2.4.1
+  # Time
+  dayjs: ^1.11.0
+  moment: ^2
+  # Util
+  lodash: ^4.18.1
+  # Dev
+  '@modern-js/app-tools': ^3.5.0
+  '@types/lodash': ^4
+  '@types/react': ^19
+  '@types/react-dom': ^19
+  'null-loader': ^4.0.1
+  typescript: ^5
