@@ -1,0 +1,56 @@
+# main 브랜치 push 트리거로 실행된다 — shell·demo1·demo2 이미지를 빌드해 Cloud Run에 배포한다
+steps:
+  - id: build-shell
+    name: gcr.io/cloud-builders/docker
+    args: ['build', '-f', 'apps/shell/Dockerfile', '--build-arg', 'BUILD=production',
+           '-t', '${_REGISTRY}/shell:${SHORT_SHA}', '-t', '${_REGISTRY}/shell:latest', '.']
+    waitFor: ['-']
+  - id: build-demo1
+    name: gcr.io/cloud-builders/docker
+    args: ['build', '-f', 'apps/demo1/Dockerfile', '--build-arg', 'BUILD=production',
+           '-t', '${_REGISTRY}/demo1:${SHORT_SHA}', '-t', '${_REGISTRY}/demo1:latest', '.']
+    waitFor: ['-']
+  - id: build-demo2
+    name: gcr.io/cloud-builders/docker
+    args: ['build', '-f', 'apps/demo2/Dockerfile', '--build-arg', 'BUILD=production',
+           '-t', '${_REGISTRY}/demo2:${SHORT_SHA}', '-t', '${_REGISTRY}/demo2:latest', '.']
+    waitFor: ['-']
+
+  - id: push-shell
+    name: gcr.io/cloud-builders/docker
+    args: ['push', '--all-tags', '${_REGISTRY}/shell']
+    waitFor: ['build-shell', 'build-demo1', 'build-demo2']
+  - id: push-demo1
+    name: gcr.io/cloud-builders/docker
+    args: ['push', '--all-tags', '${_REGISTRY}/demo1']
+    waitFor: ['build-shell', 'build-demo1', 'build-demo2']
+  - id: push-demo2
+    name: gcr.io/cloud-builders/docker
+    args: ['push', '--all-tags', '${_REGISTRY}/demo2']
+    waitFor: ['build-shell', 'build-demo1', 'build-demo2']
+
+  # shell이 런타임에 remote manifest를 읽으므로 remote를 먼저 올려야 한다
+  - id: deploy-demo1
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args: ['run', 'deploy', 'mf-example-demo1', '--image=${_REGISTRY}/demo1:${SHORT_SHA}', '--region=${_REGION}']
+    waitFor: ['push-shell', 'push-demo1', 'push-demo2']
+  - id: deploy-demo2
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args: ['run', 'deploy', 'mf-example-demo2', '--image=${_REGISTRY}/demo2:${SHORT_SHA}', '--region=${_REGION}']
+    waitFor: ['push-shell', 'push-demo1', 'push-demo2']
+  - id: deploy-shell
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args: ['run', 'deploy', 'mf-example-shell', '--image=${_REGISTRY}/shell:${SHORT_SHA}', '--region=${_REGION}']
+    waitFor: ['deploy-demo1', 'deploy-demo2']
+
+substitutions:
+  _REGION: asia-northeast3
+  _REGISTRY: asia-northeast3-docker.pkg.dev/mf-project-demo/mf-example
+
+timeout: 3600s
+options:
+  machineType: E2_HIGHCPU_8
+  logging: CLOUD_LOGGING_ONLY
