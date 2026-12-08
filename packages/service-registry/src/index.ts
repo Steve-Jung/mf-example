@@ -4,14 +4,17 @@ import { SERVICE_ROUTE_PATHS } from './route-paths';
 // module-federation.config.ts가 jiti(Node CJS)로 이 파일을 로드하므로
 // react-router(ESM, import.meta 사용)를 import하면 SyntaxError가 발생한다.
 function matchPathSimple(pattern: string, pathname: string): boolean {
+  // remote의 matchPath처럼 패턴 끝 슬래시를 무시해야 같은 판정이 난다
+  const normalizedPattern = pattern === '/' ? '/' : pattern.replace(/\/+$/, '');
   const regexStr =
     '^' +
-    pattern
+    normalizedPattern
       .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
       .replace(/:[^/]+/g, '[^/]+')
       .replace(/\*/g, '.*') +
-    '/?$';
-  return new RegExp(regexStr).test(pathname);
+    '\\/*$';
+  // remote의 matchPath와 판정이 같으려면 끝 슬래시 여러 개 허용·대소문자 무시가 필요하다
+  return new RegExp(regexStr, 'i').test(pathname);
 }
 
 export type ServiceConfig = {
